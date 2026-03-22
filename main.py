@@ -7,7 +7,6 @@ systems = {"system_name": "Name in the plot header"}
 
 curdir = input("Paste the path to the folder containing the necessary files:\n")
 
-#identyfikuje który plik jest któy - musiałem je odpowiednio ponazywć
 bandir = os.path.join(curdir, "band.out")
 for i in os.listdir(curdir):
     if "scf" in i:
@@ -26,7 +25,7 @@ for i in systems:
 fig, (ax1, ax2) = plt.subplots(1, 2, gridspec_kw={'width_ratios': [3, 1]})
 fig.set_figwidth(40 / inch_to_cm)
 fig.set_figheight(22 / inch_to_cm)
-#czytam pierwzy plik i wyciiągam z niego energię Fermiego
+
 scfr = open(scfdir, "r")
 scftxt = scfr.readlines()
 for line in scftxt:
@@ -46,7 +45,7 @@ oldz = 0
 x_coor = [0]
 
 bands = {}
-#póki co dla sześciennej komórki
+
 line_number = start_line
 while True:
     line = bantxt[line_number]
